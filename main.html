@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15. Markdown Editor</title>
+  <style>
+    body { margin: 0; font-family: Arial; display: flex; height: 100vh; }
+    textarea, #preview { flex: 1; padding: 20px; font-size: 16px; border: none; resize: none; }
+    #preview { background: #f9f9f9; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <textarea id="editor" placeholder="Markdown yozing..."></textarea>
+  <div id="preview"></div>
+
+  <script>
+    const editor = document.getElementById('editor');
+    const preview = document.getElementById('preview');
+
+    function updatePreview() {
+      let text = editor.value
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/^### (.*$)/gm, '<h3>$1</h3>')
+        .replace(/^## (.*$)/gm, '<h2>$1</h2>')
+        .replace(/^# (.*$)/gm, '<h1>$1</h1>')
+        .replace(/\n/g, '<br>');
+      preview.innerHTML = text;
+    }
+
+    editor.addEventListener('input', updatePreview);
+    updatePreview(); // Boshlang'ich
+  </script>
+</body>
+</html>
